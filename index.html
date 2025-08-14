@@ -11,888 +11,350 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<style>
-/* Base Styles */
-.story-book-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-  font-family: 'Nunito', sans-serif;
-  color: #333;
-  line-height: 1.6;
-}
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #FF8C42;
+            --secondary-color: #4A6FA5;
+            --accent-color: #FFD166;
+            --text-color: #333;
+            --light-bg: #F8F9FA;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --border-radius: 8px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--border-radius);
+        }
+        
+        /* Story Container */
+        .story-book-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Story Card Layout */
+        .story-book-card {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        /* Visual Sections (Images) */
+        .story-visual-section {
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .story-image-frame {
+            max-width: 400px;
+            box-shadow: var(--card-shadow);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        /* Main Content Section */
+        .story-main-section {
+            padding: 25px;
+            flex: 1;
+        }
+        
+        .story-title {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .story-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+        
+        .story-paragraph {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+        
+        /* Audio Player */
+        .story-audio-box {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .story-audio-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* Moral Highlight */
+        .story-moral-highlight {
+            background: var(--accent-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        /* Media Section (Video) */
+        .story-media-section {
+            margin: 40px 0;
+        }
+        
+        .story-media-title {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .story-video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .story-video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Lessons Grid */
+        .story-lessons-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .story-lesson-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .story-lesson-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .story-lesson-grade {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .story-lesson-text {
+            font-size: 1rem;
+        }
+        
+        /* Knowledge Box (Facts & Quiz) */
+        .story-knowledge-box {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin: 40px 0;
+        }
+        
+        .story-knowledge-title {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .story-knowledge-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            height: 80%;
+            width: 5px;
+            background: var(--primary-color);
+        }
+        
+        .story-facts-list, .story-quiz-list {
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .story-fact-item, .story-quiz-item {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        
+        /* FAQ Section */
+        .story-questions-box {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin: 40px 0;
+        }
+        
+        .story-questions-title {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .story-questions-list {
+            list-style: none;
+        }
+        
+        .story-question-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .story-question {
+            display: block;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .story-answer {
+            display: block;
+            color: #555;
+        }
+        
+        /* Responsive Layouts */
+        @media (min-width: 768px) {
+            /* Tablet Layout */
+            .story-book-card {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .story-visual-section {
+                flex: 0 0 50%;
+                max-width: 50%;
+                align-items: center;
+            }
+            
+            .story-main-section {
+                flex: 0 0 100%;
+                order: 3;
+            }
+            
+            .story-lessons-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (min-width: 1201px) {
+            /* Desktop Layout */
+            .story-book-card {
+                flex-wrap: nowrap;
+            }
+            
+            .story-visual-section:first-child {
+                flex: 0 0 25%;
+                max-width: 25%;
+                order: 1;
+            }
+            
+            .story-main-section {
+                flex: 0 0 50%;
+                max-width: 50%;
+                order: 2;
+            }
+            
+            .story-visual-section:last-child {
+                flex: 0 0 25%;
+                max-width: 25%;
+                order: 3;
+            }
+            
+            .story-image-frame {
+                height: 100%;
+                display: flex;
+                align-items: center;
+            }
+            
+            .story-image-frame img {
+                object-fit: cover;
+                height: 50%;
+                width: 100%;
+
+            }
+        }
+        
+        @media (max-width: 767px) {
+            /* Mobile Layout */
+            .story-title {
+                font-size: 1.8rem;
+            }
+            
+            .story-media-title, .story-questions-title {
+                font-size: 1.5rem;
+            }
+            
+            .story-knowledge-title {
+                font-size: 1.3rem;
+            }
+            
+            .story-moral-highlight {
+                font-size: 1rem;
+            }
+        }
+    </style>
 
-/* Story Card Layout */
-.story-book-card {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .story-book-card {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-}
-
-/* Image Columns */
-.story-visual-section {
-  flex: 1 1 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-@media (min-width: 768px) {
-  .story-visual-section {
-    flex: 0 0 30%;
-  }
-}
-
-.story-image-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-  aspect-ratio: 4/3;
-}
-
-.story-image-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.story-image-frame:hover img {
-  transform: scale(1.05);
-}
-
-/* Main Content */
-.story-main-section {
-  flex: 1 1 100%;
-  padding: 0 15px;
-}
-
-@media (min-width: 768px) {
-  .story-main-section {
-    flex: 0 0 40%;
-    padding: 0;
-  }
-}
-
-.story-title {
-  font-size: 2rem;
-  color: #2c3e50;
-  margin-bottom: 15px;
-  font-weight: 700;
-  text-align: center;
-  position: relative;
-}
-
-.story-title:after {
-  content: '';
-  display: block;
-  width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, #ff9a9e, #fad0c4);
-  margin: 10px auto;
-  border-radius: 2px;
-}
-
-/* Audio Player */
-.story-audio-box {
-  margin: 20px 0;
-  text-align: center;
-}
-
-.story-audio-box audio {
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-  border-radius: 50px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.story-audio-note {
-  font-size: 0.9rem;
-  color: #7f8c8d;
-  margin-top: 8px;
-  font-style: italic;
-}
-
-/* Story Text */
-.story-paragraph {
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-  padding: 0 10px;
-}
-
-.story-moral-highlight {
-  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-  padding: 20px;
-  border-radius: 8px;
-  margin: 30px 0;
-  text-align: center;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #2c3e50;
-  border-left: 4px solid #e74c3c;
-}
-
-/* Video Section */
-.story-media-section {
-  margin: 40px 0;
-  width: 100%;
-}
-
-.story-media-title {
-  font-size: 1.5rem;
-  color: #2c3e50;
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.story-video-wrapper {
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-}
-
-.story-video-wrapper iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* Takeaways */
-.story-lessons-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  margin: 30px 0;
-}
-
-@media (min-width: 600px) {
-  .story-lessons-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.story-lesson-card {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.story-lesson-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-}
-
-.story-lesson-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #3498db;
-  margin-bottom: 5px;
-}
-
-.story-lesson-grade {
-  font-size: 0.9rem;
-  color: #7f8c8d;
-  margin-bottom: 10px;
-  display: inline-block;
-  padding: 3px 8px;
-  background: #f1f5f9;
-  border-radius: 4px;
-}
-
-.story-lesson-text {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-/* Facts & Quiz */
-.story-knowledge-box {
-  background: linear-gradient(135deg, #f5f7fa, #e4e8ed);
-  padding: 25px;
-  border-radius: 12px;
-  margin: 30px 0;
-}
-
-.story-knowledge-title {
-  font-size: 1.5rem;
-  color: #2c3e50;
-  margin-bottom: 15px;
-  position: relative;
-  padding-bottom: 10px;
-}
-
-.story-knowledge-title:after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 50px;
-  height: 3px;
-  background: #3498db;
-  border-radius: 3px;
-}
-
-.story-facts-list, .story-quiz-list {
-  padding-left: 20px;
-}
-
-.story-fact-item, .story-quiz-item {
-  margin-bottom: 12px;
-  padding-left: 10px;
-  position: relative;
-}
-
-.story-fact-item:before, .story-quiz-item:before {
-  content: '•';
-  position: absolute;
-  left: -5px;
-  color: #3498db;
-  font-weight: bold;
-}
-
-/* FAQ Section */
-.story-questions-box {
-  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-  padding: 25px;
-  border-radius: 12px;
-  margin-top: 40px;
-}
-
-.story-questions-title {
-  font-size: 1.8rem;
-  color: #2c3e50;
-  text-align: center;
-  margin-bottom: 20px;
-  position: relative;
-}
-
-.story-questions-title:after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 4px;
-  background: #e74c3c;
-  border-radius: 2px;
-}
-
-.story-questions-list {
-  list-style: none;
-  padding: 0;
-}
-
-.story-question-item {
-  margin-bottom: 20px;
-  padding-bottom: 15px;
-  border-bottom: 1px dashed #90caf9;
-}
-
-.story-question {
-  display: block;
-  font-weight: 600;
-  color: #1565c0;
-  margin-bottom: 8px;
-  font-size: 1.1rem;
-}
-
-.story-answer {
-  display: block;
-  color: #333;
-  line-height: 1.6;
-}
-
-/* Responsive Adjustments */
-/* @media (max-width: 767px) {
-  .story-title {
-    font-size: 1.6rem;
-  }
-  
-  .story-visual-section {
-    order: -1;
-  }
-  
-  .story-image-frame {
-    aspect-ratio: 16/9;
-  }
-} */
-
-
-
-/* Large Screen (1200px+) and Tablet Styles */
-@media (min-width: 768px) {
-  .story-container-xl {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    gap: 40px;
-    font-family: 'Poppins', sans-serif;
-    color: #333;
-  }
-
-  /* Image Columns */
-  .story-visuals-xl {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    align-self: start;
-    position: sticky;
-    top: 40px;
-  }
-
-  .story-img-frame-xl {
-    width: 100%;
-    height: 300px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-  }
-
-  .story-img-frame-xl:hover {
-    transform: translateY(-5px);
-  }
-
-  .story-img-xl {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Main Content */
-  .story-content-xl {
-    padding: 0 20px;
-  }
-
-  .story-title-xl {
-    font-size: 2.4rem;
-    color: #2c3e50;
-    margin-bottom: 25px;
-    text-align: center;
-    position: relative;
-  }
-
-  .story-title-xl::after {
-    content: '';
-    display: block;
-    width: 100px;
-    height: 4px;
-    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
-    margin: 15px auto 0;
-    border-radius: 2px;
-  }
-
-  /* Audio Player */
-  .story-audio-xl {
-    width: 100%;
-    max-width: 500px;
-    margin: 25px auto;
-    border-radius: 50px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-
-  .story-audio-note-xl {
-    text-align: center;
-    font-size: 1rem;
-    color: #7f8c8d;
-    margin-top: 10px;
-  }
-
-  /* Story Text */
-  .story-text-xl {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    margin-bottom: 25px;
-    padding: 0 10px;
-  }
-
-  .story-moral-xl {
-    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-    padding: 25px;
-    border-radius: 12px;
-    margin: 40px 0;
-    font-size: 1.3rem;
-    font-weight: 600;
-    text-align: center;
-    border-left: 5px solid #e74c3c;
-  }
-
-  /* Video Section */
-  .story-video-section-xl {
-    grid-column: 1 / -1;
-    margin: 50px 0;
-  }
-
-  .story-video-title-xl {
-    font-size: 1.8rem;
-    text-align: center;
-    margin-bottom: 30px;
-    color: #2c3e50;
-  }
-
-  .story-video-container-xl {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-    border-radius: 16px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
-  }
-
-  /* Takeaways */
-  .story-takeaways-xl {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    margin: 40px 0;
-  }
-
-  .story-takeaway-card-xl {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
-  }
-
-  .story-takeaway-card-xl:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
-  }
-
-  .story-takeaway-title-xl {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #3498db;
-    margin-bottom: 10px;
-  }
-
-  .story-takeaway-class-xl {
-    display: inline-block;
-    font-size: 0.95rem;
-    color: white;
-    background: #7f8c8d;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 15px;
-  }
-
-  .story-takeaway-text-xl {
-    font-size: 1.05rem;
-    line-height: 1.7;
-  }
-
-  /* Facts & Quiz */
-  .story-facts-container-xl {
-    grid-column: 1 / -1;
-    background: linear-gradient(135deg, #f5f7fa, #e4e8ed);
-    padding: 40px;
-    border-radius: 16px;
-    margin: 30px 0;
-  }
-
-  .story-facts-title-xl {
-    font-size: 1.8rem;
-    color: #2c3e50;
-    margin-bottom: 25px;
-    position: relative;
-    padding-bottom: 15px;
-  }
-
-  .story-facts-title-xl::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 60px;
-    height: 4px;
-    background: #3498db;
-    border-radius: 2px;
-  }
-
-  .story-facts-list-xl {
-    columns: 2;
-    column-gap: 40px;
-  }
-
-  .story-fact-item-xl {
-    margin-bottom: 15px;
-    break-inside: avoid;
-    position: relative;
-    padding-left: 20px;
-  }
-
-  .story-fact-item-xl::before {
-    content: '•';
-    position: absolute;
-    left: 0;
-    color: #3498db;
-    font-weight: bold;
-    font-size: 1.5rem;
-  }
-
-  /* FAQ Section */
-  .story-faq-container-xl {
-    grid-column: 1 / -1;
-    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-    padding: 40px;
-    border-radius: 16px;
-    margin-top: 40px;
-  }
-
-  .story-faq-title-xl {
-    font-size: 2rem;
-    text-align: center;
-    margin-bottom: 30px;
-    color: #2c3e50;
-    position: relative;
-  }
-
-  .story-faq-title-xl::after {
-    content: '';
-    position: absolute;
-    bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 4px;
-    background: #e74c3c;
-    border-radius: 2px;
-  }
-
-  .story-faq-list-xl {
-    columns: 2;
-    column-gap: 40px;
-    list-style: none;
-    padding: 0;
-  }
-
-  .story-faq-item-xl {
-    margin-bottom: 25px;
-    break-inside: avoid;
-    padding-bottom: 20px;
-    border-bottom: 1px dashed #90caf9;
-  }
-
-  .story-question-xl {
-    display: block;
-    font-weight: 700;
-    color: #1565c0;
-    margin-bottom: 10px;
-    font-size: 1.2rem;
-  }
-
-  .story-answer-xl {
-    display: block;
-    font-size: 1.05rem;
-    line-height: 1.7;
-  }
-
-  /* Tablet Adjustments (768px-1199px) */
-  @media (max-width: 1199px) {
-    .story-container-xl {
-      grid-template-columns: 1fr;
-      padding: 30px;
-    }
-    
-    .story-visuals-xl {
-      flex-direction: row;
-      gap: 20px;
-      position: static;
-    }
-    
-    .story-img-frame-xl {
-      height: 250px;
-      flex: 1;
-    }
-    
-    .story-content-xl {
-      padding: 0;
-    }
-    
-    .story-facts-list-xl,
-    .story-faq-list-xl {
-      columns: 1;
-    }
-  }
-}
-
-
-
-
-
-@media (min-width: 1201px) {
-  .story-book-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 40px;
-  }
-
-  .story-book-card {
-    display: grid;
-    grid-template-columns: 300px 1fr 300px;
-    gap: 40px;
-    align-items: start;
-  }
-
-  /* Image Columns */
-  .story-visual-section {
-    position: sticky;
-    top: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  .story-image-frame {
-    width: 100%;
-    height: 350px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-  }
-
-  .story-image-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .story-image-frame img:hover {
-    transform: scale(1.05);
-  }
-
-  /* Main Content */
-  .story-main-section {
-    padding: 0 30px;
-  }
-
-  .story-title {
-    font-size: 2.4rem;
-    color: #2c3e50;
-    margin-bottom: 20px;
-    text-align: center;
-    position: relative;
-  }
-
-  .story-title:after {
-    content: '';
-    display: block;
-    width: 100px;
-    height: 4px;
-    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
-    margin: 15px auto 0;
-    border-radius: 2px;
-  }
-
-  /* Audio Player */
-  .story-audio-box {
-    width: 100%;
-    max-width: 500px;
-    margin: 25px auto;
-  }
-
-  .story-audio-box audio {
-    width: 100%;
-    border-radius: 50px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-
-  .story-audio-note {
-    text-align: center;
-    font-size: 1rem;
-    color: #7f8c8d;
-    margin-top: 10px;
-  }
-
-  /* Story Text */
-  .story-paragraph {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    margin-bottom: 25px;
-  }
-
-  /* Moral Highlight */
-  .story-moral-highlight {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: #2c3e50;
-    background-color: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 30px 0;
-    text-align: center;
-    border-left: 5px solid #fad0c4;
-  }
-
-  /* Bottom sections */
-  .story-media-section,
-  .story-lessons-grid,
-  .story-knowledge-box,
-  .story-questions-box {
-    grid-column: 1 / -1;
-    margin-top: 50px;
-  }
-
-  .story-media-title {
-    font-size: 1.8rem;
-    color: #2c3e50;
-    text-align: center;
-    margin-bottom: 30px;
-  }
-
-  .story-video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio */
-    height: 0;
-    overflow: hidden;
-    max-width: 800px;
-    margin: 0 auto;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-  }
-
-  .story-video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-
-  /* Lessons Grid */
-  .story-lessons-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-  }
-
-  .story-lesson-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-
-  .story-lesson-title {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #2c3e50;
-    margin-bottom: 10px;
-  }
-
-  .story-lesson-grade {
-    display: block;
-    font-size: 0.9rem;
-    color: #7f8c8d;
-    margin-bottom: 15px;
-  }
-
-  .story-lesson-text {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #34495e;
-  }
-
-  /* Knowledge Box */
-  .story-knowledge-box {
-    background: #f8f9fa;
-    padding: 30px;
-    border-radius: 12px;
-  }
-
-  .story-knowledge-title {
-    font-size: 1.4rem;
-    color: #2c3e50;
-    margin: 30px 0 20px;
-  }
-
-  .story-knowledge-title:first-child {
-    margin-top: 0;
-  }
-
-  .story-facts-list,
-  .story-quiz-list {
-    padding-left: 20px;
-  }
-
-  .story-fact-item,
-  .story-quiz-item {
-    font-size: 1.05rem;
-    line-height: 1.6;
-    margin-bottom: 15px;
-    color: #34495e;
-  }
-
-  /* FAQ Section */
-  .story-questions-box {
-    background: #fff;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
-
-  .story-questions-title {
-    font-size: 1.5rem;
-    color: #2c3e50;
-    margin-bottom: 25px;
-  }
-
-  .story-questions-list {
-    list-style: none;
-    padding: 0;
-  }
-
-  .story-question-item {
-    margin-bottom: 20px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eee;
-  }
-
-  .story-question {
-    display: block;
-    font-weight: bold;
-    font-size: 1.1rem;
-    color: #2c3e50;
-    margin-bottom: 8px;
-  }
-
-  .story-answer {
-    display: block;
-    font-size: 1rem;
-    color: #34495e;
-    line-height: 1.6;
-  }
-}
-
-
-/* Add this to your head tag */
-</style>
 </head>
 <body>
     <!-- Navbar -->
@@ -1213,155 +675,154 @@
 <!-- Main Content Container -->
 <!-- <div class="story-container"> -->
   <!-- Story Card -->
+  <div class="story-book-container">
+        <div class="story-book-card">
+            <!-- First Image Column -->
+            <div class="story-visual-section">
+                <div class="story-image-frame">
+                    <img src='lion-and-mouse.webp' alt="Lion sleeping with mouse">
+                </div>
+            </div>
+            
+            <!-- Main Content Column -->
+            <div class="story-main-section">
+                <h1 class="story-title">The Lion and the Mouse</h1>
+                
+                <div class="story-audio-box">
+                    <audio controls>
+                        <source src="lion-and-mouse.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="story-audio-note">📢 Click the Play button to listen to this story aloud.</p>
+                </div>
 
-<div class="story-book-container">
-  <div class="story-book-card">
-    <!-- First Image Column -->
-    <div class="story-visual-section">
-      <div class="story-image-frame">
-        <img src='lion-and-mouse.webp' alt="Lion sleeping with mouse">
-      </div>
+                <p class="story-paragraph">
+                    Once when a lion, the king of the jungle, was asleep, a little mouse began running up and down on him. This soon awakened the lion. who placed his huge paw on the mouse, and opened his big jaws to swallow him.
+                </p>
+            
+                <p class="story-paragraph">
+                    "Pardon, O King!" cried the little mouse. "Forgive me this time. I shall never repeat it and I shall never forget your kindness. And who knows, I may be able to do you a good turn one of these days!”
+                </p>
+
+                <p class="story-paragraph">
+                    The lion was so tickled by the idea of the mouse being able to help him that he lifted his paw and let him go.
+                </p>
+
+                <p class="story-paragraph">
+                    Sometime later, a few hunters captured the lion, and tied him to a tree. After that they went in search of a wagon, to take him to the zoo.
+                </p>
+                
+                <p class="story-paragraph">
+                    Just then the little mouse happened to pass by. On seeing the lion's plight, he ran up to him and gnawed away the ropes that bound him, the king of the jungle.
+                </p>
+                
+                <p class="story-paragraph">
+                    "Was I not right?" said the little mouse, very happy to help the lion.
+                </p>
+                
+                <div class="story-moral-highlight">
+                    MORAL: Small acts of kindness will be rewarded greatly.
+                </div>
+            </div>
+            
+            <!-- Second Image Column -->
+            <div class="story-visual-section">
+                <div class="story-image-frame">
+                    <img src='lion-and-mouse2.webp' alt="Mouse freeing the lion">
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Section -->
+        <div class="story-media-section">
+            <h2 class="story-media-title">Watch the story video</h2>
+            <div class="story-video-wrapper">
+                <iframe src="https://www.youtube.com/embed/UtwlfGKTiQg" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        
+        <!-- Takeaways Section -->
+        <div class="story-lessons-grid">
+            <div class="story-lesson-card">
+                <div class="story-lesson-title">The Lion and the Mouse</div>
+                <span class="story-lesson-grade">Takeaway for Class 1, 2, 3</span>
+                <p class="story-lesson-text">Even a small friend can help in big ways. Always be kind to others.</p>
+            </div>
+            
+            <div class="story-lesson-card">
+                <div class="story-lesson-title">The Lion and the Mouse</div>
+                <span class="story-lesson-grade">Takeaway for Class 4, 5, 6</span>
+                <p class="story-lesson-text">Kindness often brings unexpected rewards, and sometimes help comes from places we don't expect.</p>
+            </div>
+            
+            <div class="story-lesson-card">
+                <div class="story-lesson-title">The Lion and the Mouse</div>
+                <span class="story-lesson-grade">Takeaway for Class 7, 8, 9</span>
+                <p class="story-lesson-text">We should respect everyone, regardless of their size or status, as strength can lie in unexpected places.</p>
+            </div>
+        </div>
+
+        <!-- Facts & Quiz Section -->
+        <div class="story-knowledge-box">
+            <h2 class="story-knowledge-title">3 Fun Facts on The Lion and the Mouse for Children</h2>
+            <ol class="story-facts-list">
+                <li class="story-fact-item">The Lion and the Mouse is another popular tale from Aesop's Fables.</li>
+                <li class="story-fact-item">This story shows that even small animals like mice can be brave and helpful.</li>
+                <li class="story-fact-item">The story teaches a lesson in kindness and how good deeds come back to us in surprising ways.</li>
+            </ol>
+
+            <h3 class="story-knowledge-title">The Lion and the Mouse Quiz for Class 1,2,3</h3>
+            <ol class="story-quiz-list">
+                <li class="story-quiz-item">What did the mouse do that woke the lion?</li>
+                <li class="story-quiz-item">How did the mouse help the lion in the end?</li>
+                <li class="story-quiz-item">What did the lion do when the mouse asked for forgiveness?</li>
+            </ol>
+
+            <h3 class="story-knowledge-title">The Lion and the Mouse Quiz for Class 4,5,6</h3>
+            <ol class="story-quiz-list">
+                <li class="story-quiz-item">Why did the lion let the mouse go?</li>
+                <li class="story-quiz-item">How did the mouse free the lion?</li>
+                <li class="story-quiz-item">What lesson did the lion learn from the mouse?</li>
+            </ol>
+            
+            <h3 class="story-knowledge-title">The Lion and the Mouse Quiz for Class 7,8,9</h3>
+            <ol class="story-quiz-list">
+                <li class="story-quiz-item">How does the story show that kindness can be repaid in unexpected ways?</li>
+                <li class="story-quiz-item">Discuss the relationship between the lion's strength and the mouse's small size.</li>
+                <li class="story-quiz-item">Can you think of a real-life example where someone small or less powerful made a big difference?</li>
+            </ol>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="story-questions-box">
+            <h2 class="story-questions-title">🦁 The Lion and The Mouse - FAQs</h2>
+            <ol class="story-questions-list">
+                <li class="story-question-item">
+                    <span class="story-question">Q1: What is the main message of the story?</span>
+                    <span class="story-answer">A: Even the smallest friend can be a big help. Kindness is always repaid.</span>
+                </li>
+                <li class="story-question-item">
+                    <span class="story-question">Q2: Why did the lion let the mouse go?</span>
+                    <span class="story-answer">A: The lion laughed at the idea of a tiny mouse helping him but let it go out of kindness.</span>
+                </li>
+                <li class="story-question-item">
+                    <span class="story-question">Q3: How did the mouse help the lion?</span>
+                    <span class="story-answer">A: The mouse chewed through the net and freed the lion from the hunter's trap.</span>
+                </li>
+                <li class="story-question-item">
+                    <span class="story-question">Q4: What lesson can we learn from this story?</span>
+                    <span class="story-answer">A: Never underestimate others, and always be kind.</span>
+                </li>
+                <li class="story-question-item">
+                    <span class="story-question">Q5: Is this story based on real animals?</span>
+                    <span class="story-answer">A: No, it's a fable with animals that act like humans to teach a lesson.</span>
+                </li>
+            </ol>
+        </div>
     </div>
-    
-    <!-- Main Content Column -->
-    <div class="story-main-section">
-      <h1 class="story-title">The Lion and the Mouse</h1>
-      
-      <div class="story-audio-box">
-        <audio controls>
-          <source src="lion-and-mouse.mp3" type="audio/mpeg">
-          Your browser does not support the audio element.
-        </audio>
-        <p class="story-audio-note">📢 Click the Play button to listen to this story aloud.</p>
-      </div>
-
-      <p class="story-paragraph">
-        Once when a lion, the king of the jungle, was asleep, a little mouse began running up and down on him. This soon awakened the lion. who placed his huge paw on the mouse, and opened his big jaws to swallow him.
-      </p>
-   
-      <p class="story-paragraph">
-        "Pardon, O King!" cried the little mouse. "Forgive me this time. I shall never repeat it and I shall never forget your kindness. And who knows, I may be able to do you a good turn one of these days!”
-      </p>
-
-      <p class="story-paragraph">
-        The lion was so tickled by the idea of the mouse being able to help him that he lifted his paw and let him go.
-      </p>
-
-      <p class="story-paragraph">
-        Sometime later, a few hunters captured the lion, and tied him to a tree. After that they went in search of a wagon, to take him to the zoo.
-      </p>
-      
-      <p class="story-paragraph">
-        Just then the little mouse happened to pass by. On seeing the lion's plight, he ran up to him and gnawed away the ropes that bound him, the king of the jungle.
-      </p>
-      
-      <p class="story-paragraph">
-        "Was I not right?" said the little mouse, very happy to help the lion.
-      </p>
-      
-      <div class="story-moral-highlight">
-        MORAL: Small acts of kindness will be rewarded greatly.
-      </div>
-    </div>
-    
-    <!-- Second Image Column -->
-    <div class="story-visual-section">
-      <div class="story-image-frame">
-        <img src='lion-and-mouse2.webp' alt="Mouse freeing the lion">
-      </div>
-    </div>
-  </div>
-
-  <!-- Video Section -->
-  <div class="story-media-section">
-    <h2 class="story-media-title">Watch the story video</h2>
-    <div class="story-video-wrapper">
-      <iframe src="https://www.youtube.com/embed/UtwlfGKTiQg" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowfullscreen>
-      </iframe>
-    </div>
-  </div>
-  
-  <!-- Takeaways Section -->
-  <div class="story-lessons-grid">
-    <div class="story-lesson-card">
-      <div class="story-lesson-title">The Lion and the Mouse</div>
-      <span class="story-lesson-grade">Takeaway for Class 1, 2, 3</span>
-      <p class="story-lesson-text">Even a small friend can help in big ways. Always be kind to others.</p>
-    </div>
-    
-    <div class="story-lesson-card">
-      <div class="story-lesson-title">The Lion and the Mouse</div>
-      <span class="story-lesson-grade">Takeaway for Class 4, 5, 6</span>
-      <p class="story-lesson-text">Kindness often brings unexpected rewards, and sometimes help comes from places we don't expect.</p>
-    </div>
-    
-    <div class="story-lesson-card">
-      <div class="story-lesson-title">The Lion and the Mouse</div>
-      <span class="story-lesson-grade">Takeaway for Class 7, 8, 9</span>
-      <p class="story-lesson-text">We should respect everyone, regardless of their size or status, as strength can lie in unexpected places.</p>
-    </div>
-  </div>
-
-  <!-- Facts & Quiz Section -->
-  <div class="story-knowledge-box">
-    <h2 class="story-knowledge-title">3 Fun Facts on The Lion and the Mouse for Children</h2>
-    <ol class="story-facts-list">
-      <li class="story-fact-item">The Lion and the Mouse is another popular tale from Aesop's Fables.</li>
-      <li class="story-fact-item">This story shows that even small animals like mice can be brave and helpful.</li>
-      <li class="story-fact-item">The story teaches a lesson in kindness and how good deeds come back to us in surprising ways.</li>
-    </ol>
-
-    <h3 class="story-knowledge-title">The Lion and the Mouse Quiz for Class 1,2,3</h3>
-    <ol class="story-quiz-list">
-      <li class="story-quiz-item">What did the mouse do that woke the lion?</li>
-      <li class="story-quiz-item">How did the mouse help the lion in the end?</li>
-      <li class="story-quiz-item">What did the lion do when the mouse asked for forgiveness?</li>
-    </ol>
-
-    <h3 class="story-knowledge-title">The Lion and the Mouse Quiz for Class 4,5,6</h3>
-    <ol class="story-quiz-list">
-      <li class="story-quiz-item">Why did the lion let the mouse go?</li>
-      <li class="story-quiz-item">How did the mouse free the lion?</li>
-      <li class="story-quiz-item">What lesson did the lion learn from the mouse?</li>
-    </ol>
-    
-    <h3 class="story-knowledge-title">The Lion and the Mouse Quiz for Class 7,8,9</h3>
-    <ol class="story-quiz-list">
-      <li class="story-quiz-item">How does the story show that kindness can be repaid in unexpected ways?</li>
-      <li class="story-quiz-item">Discuss the relationship between the lion's strength and the mouse's small size.</li>
-      <li class="story-quiz-item">Can you think of a real-life example where someone small or less powerful made a big difference?</li>
-    </ol>
-  </div>
-
-  <!-- FAQ Section -->
-  <div class="story-questions-box">
-    <h2 class="story-questions-title">🦁 The Lion and The Mouse - FAQs</h2>
-    <ol class="story-questions-list">
-      <li class="story-question-item">
-        <span class="story-question">Q1: What is the main message of the story?</span>
-        <span class="story-answer">A: Even the smallest friend can be a big help. Kindness is always repaid.</span>
-      </li>
-      <li class="story-question-item">
-        <span class="story-question">Q2: Why did the lion let the mouse go?</span>
-        <span class="story-answer">A: The lion laughed at the idea of a tiny mouse helping him but let it go out of kindness.</span>
-      </li>
-      <li class="story-question-item">
-        <span class="story-question">Q3: How did the mouse help the lion?</span>
-        <span class="story-answer">A: The mouse chewed through the net and freed the lion from the hunter's trap.</span>
-      </li>
-      <li class="story-question-item">
-        <span class="story-question">Q4: What lesson can we learn from this story?</span>
-        <span class="story-answer">A: Never underestimate others, and always be kind.</span>
-      </li>
-      <li class="story-question-item">
-        <span class="story-question">Q5: Is this story based on real animals?</span>
-        <span class="story-answer">A: No, it's a fable with animals that act like humans to teach a lesson.</span>
-      </li>
-    </ol>
-  </div>
-</div>
 
     <div class="story-download-container">
   <div class="pdf-download-card">
@@ -1480,19 +941,18 @@
         </div>
       </div>
 
-       <div class="video-item">
+         <div class="video-item">
         <div class="video-wrapper">
           <iframe loading="lazy" src="https://www.youtube.com/embed/tlrKklaIqb8" title="Little Red Riding Hood Part 2" allowfullscreen></iframe>
         </div>
       </div>
 
-       <div class="video-item">
+         <div class="video-item">
         <div class="video-wrapper">
           <iframe loading="lazy" src="https://www.youtube.com/embed/-XuXXgnTHCA" title="Little Red Riding Hood Part 2" allowfullscreen></iframe>
         </div>
       </div>
-
-       <div class="video-item">
+         <div class="video-item">
         <div class="video-wrapper">
           <iframe loading="lazy" src="https://www.youtube.com/embed/XOab32fzcjU" title="Little Red Riding Hood Part 2" allowfullscreen></iframe>
         </div>
@@ -1808,7 +1268,9 @@
             </div>
         
         </div>
-        
+        <div class="carousel-dots">
+            <!-- Dots will be inserted by JavaScript -->
+        </div>
     </section>
 
     
